@@ -1,93 +1,112 @@
 # ML1_Artificial_Neural_Networks
 
+# FashionMNIST Classifier – Feedforward Neural Network
 
+## Project Description
 
-## Getting started
+This project implements a **feedforward artificial neural network (ANN)** using PyTorch to classify grayscale 28×28 images from the [FashionMNIST dataset](https://github.com/zalandoresearch/fashion-mnist). The model is trained in a supervised learning setup and supports **interactive classification of JPEG images** provided by the user.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The project is developed as part of the **CSC3022F – Machine Learning** course at the University of Cape Town.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## 📁 Files Included
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+| File / Folder      | Description                                                   |
+| ------------------ | ------------------------------------------------------------- |
+| `classifier.py`    | Main script: training, evaluation, and interactive prediction |
+| `log.txt`          | Contains loss per epoch and final test accuracy               |
+| `requirements.txt` | Python dependencies for running the script                    |
+| `README.md`        | This file – explanation and usage instructions                |
+| `.gitignore`       | Ignore dataset, logs, and model outputs (not shown here)      |
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/ingridsingstad/ml1_artificial_neural_networks.git
-git branch -M main
-git push -uf origin main
-```
+**Note:** The dataset (`FashionMNIST`) and sample `.jpg` images are **not included** in the repo and must be downloaded separately.
 
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/ingridsingstad/ml1_artificial_neural_networks/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+To install dependencies:
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+pip install -r requirements.txt
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## How to Run
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Run the full pipeline (training + evaluation + interactive mode):
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+<pre> bash python classifier.py </pre>
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+In the terminal:
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+<pre> 
+Epoch 1: Loss = 0.47
+...
+Test Accuracy: 86.12%
+Done!
+Please enter a filepath: </pre>
 
-## License
-For open source projects, say how it is licensed.
+## Interactive JPEG Prediction
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+After training is complete, you can input the path to a .jpg file (e.g. one of the FashionMNIST test images saved as JPEG). The model will classify the image.
+
+<pre> 
+> images/fashion-jpegs/dress1.jpg  
+
+> Classifier: Dress  
+
+> Type exit to quit.  
+</pre>
+
+## Model Summary
+
+Architecture: 784 → 128 → 64 → 10
+
+Activation: ReLU (hidden layers), raw logits (output)
+
+Loss: CrossEntropyLoss
+
+Optimizer: Adam
+
+Epochs: 5
+
+Batch size: 64
+
+## Note on Data
+
+To run the script, you must place the FashionMNIST dataset in the correct folder structure:
+
+data/
+└── FashionMNIST/
+└── raw/
+├── train-images-idx3-ubyte.gz
+├── train-labels-idx1-ubyte.gz
+├── t10k-images-idx3-ubyte.gz
+└── t10k-labels-idx1-ubyte.gz
+
+## Reflections and Discussion
+
+This project highlighted several theoretical and practical insights covered in CSC3022F:
+The assigments gave me practical and theoretical insights from the lectures.
+
+- **Gradient Descent in Practice:** Choosing Adam as the optimizer helped avoid vanishing gradients and improved convergence. Which we learned in Lecture 6 when contrasting SGD with adaptive optimizers.
+
+- **Model Complexity vs Simplicity:** While deeper networks can overfit small datasets, the two-hidden-layer MLP made a balance between expressiveness and generalization (Lecture 4, Perceptron Theory). This became clear when overfitting wasn't observed even without regularization.
+
+- **Normalization was essential:** The input normalization to zero mean and unit variance was critical. Without it, the model trained slowly and gave erratic outputs – something consistent with Lecture 8 on feature scaling.
+
+- **Shape mismatches & debugging:** A recurring issue was ensuring proper tensor reshaping (x.view(-1, 28\*28)) and matching input/output dimensions, especially for .jpg inference. These bugs taught the importance of tensor dimensionality reasoning, a skill emphasized during practical sessions.
+
+- **Interactive Inference Challenges:** Getting the JPEG inference to match the original dataset's preprocessing required attention to resizing, grayscaling, and normalization – it mimicked real-world deployment issues discussed in the context of applied ML systems in Lecture 1.
+
+- **Branching in Git:** Working with multiple Git branches (training-loop, eval-loop, predict-jpg) helped keep the development modular and safe. This project was also a real exercise in applying reproducibility principles discussed early in the course.
+
+## Developed for
+
+University of Cape Town – CSC3022F
+Machine Learning Assignment 1 (2025)
+Lecturer: Francois Meyer
+Student: [Your Name]
+
+```
+
+```
