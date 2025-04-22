@@ -3,6 +3,8 @@ from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 import torch.nn as nn
 import torch.nn.functional as F
+from PIL import Image
+import torchvision.transforms.functional as TF
 
 # Hyperparameters
 BATCH_SIZE = 64
@@ -78,7 +80,7 @@ if __name__ == "__main__":
             avg_loss = total_loss / len(train_loader)
             f.write(f"Epoch {epoch+1}: Loss = {avg_loss:.4f}\n")
             print(f"Epoch {epoch+1} done. Avg loss = {avg_loss:.4f}")
-            
+
     # Modell-evaluering på testsett
     model.eval()  # viktig: slå av dropout/batchnorm osv.
     correct = 0
@@ -95,4 +97,41 @@ if __name__ == "__main__":
     with open("log.txt", "a") as f:
         f.write(f"Test Accuracy: {accuracy:.2f}%\n")
     print(f"Test accuracy: {accuracy:.2f}%")
- 
+    
+# Liste med klassene (samme rekkefølge som label-indexene)
+label_map = train_data.classes  # ['T-shirt/top', 'Trouser', ..., 'Ankle boot']
+
+# Funksjon for å lese og forbehandle .jpg-bilde
+def predict_image(filepath):
+    try:
+        # Åpne bilde i grayscale
+        img = Image.open(filepath).convert("L")  # L = grayscale
+
+        # Resize og konverter til tensor
+        img = img.resize((28, 28))
+        img_tensor = TF.to_tensor(img)  # [1, 28, 28], verdier mellom [0, 1]
+        img_tensor = TF.normalize(img_tensor, [0.5], [0.5])  # Normaliser til [-1, 1]
+        img_tensor = img_tensor.unsqueeze(0)  # legg til batch-dimensjon: [1, 1, 28, 28]
+
+        # Evaluer modellen
+        model.eval()
+        with torch.no_grad():
+            output = model(img_tensor)
+            _, predicted = torch.max(output.data, 1)
+            label = label_map[predicted.item()]
+            print(f"Classifier: {label}")
+    except Exception as e:
+        print(f"Error loading image: {e}")
+
+
+    print("\nDone!\n Hello my front-end-friends, enter a filepath :)")
+
+while True:
+    path = input("> ")
+    if path.lower() == "exit":
+        print("Exiting, bye for now!")
+        break
+    elif not path.endswith(".jpg"):
+        print("Try again with a .jpg file.")
+    else:
+        predict_image(path)
