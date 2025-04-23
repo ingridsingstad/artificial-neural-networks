@@ -1,6 +1,77 @@
-Epoch 1: Loss = 0.5167
-Epoch 2: Loss = 0.3712
-Epoch 3: Loss = 0.3385
+Test Accuracy: 86.96%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5190
+Epoch 2: Loss = 0.3841
+Epoch 3: Loss = 0.3435
+Epoch 4: Loss = 0.3197
+Epoch 5: Loss = 0.3007
+Test Accuracy: 87.06%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5233
+Epoch 2: Loss = 0.3862
+Epoch 3: Loss = 0.3434
+Epoch 4: Loss = 0.3217
+Epoch 5: Loss = 0.3016
+Test Accuracy: 87.06%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5111
+Epoch 2: Loss = 0.3791
+Epoch 3: Loss = 0.3396
+Epoch 4: Loss = 0.3170
+Epoch 5: Loss = 0.2960
+Test Accuracy: 86.87%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5176
+Epoch 2: Loss = 0.3778
+Epoch 3: Loss = 0.3407
+Epoch 4: Loss = 0.3181
+Epoch 5: Loss = 0.2970
+Test Accuracy: 86.39%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5148
+Epoch 2: Loss = 0.3803
+Epoch 3: Loss = 0.3412
+Epoch 4: Loss = 0.3170
+Epoch 5: Loss = 0.2987
+Test Accuracy: 87.31%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5157
+Epoch 2: Loss = 0.3774
+Epoch 3: Loss = 0.3392
 Epoch 4: Loss = 0.3140
-Epoch 5: Loss = 0.2986
-Test Accuracy: 87.60%
+Epoch 5: Loss = 0.2972
+Test Accuracy: 87.02%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5096
+Epoch 2: Loss = 0.3801
+Epoch 3: Loss = 0.3421
+Epoch 4: Loss = 0.3168
+Epoch 5: Loss = 0.2965
+Test Accuracy: 87.34%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5132
+Epoch 2: Loss = 0.3817
+Epoch 3: Loss = 0.3469
+Epoch 4: Loss = 0.3187
+Epoch 5: Loss = 0.3016
+Test Accuracy: 87.52%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5181
+Epoch 2: Loss = 0.3811
+Epoch 3: Loss = 0.3412
+Epoch 4: Loss = 0.3163
+Epoch 5: Loss = 0.3009
+Test Accuracy: 87.58%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5135
+Epoch 2: Loss = 0.3758
+Epoch 3: Loss = 0.3385
+Epoch 4: Loss = 0.3155
+Epoch 5: Loss = 0.2942
+Test Accuracy: 87.26%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.5168
+Epoch 2: Loss = 0.3790
+Epoch 3: Loss = 0.3428
+Epoch 4: Loss = 0.3170
+Epoch 5: Loss = 0.2983
