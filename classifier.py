@@ -6,6 +6,7 @@ import torch.nn.functional as F
 from PIL import Image
 import torchvision.transforms.functional as TF
 from tqdm import tqdm
+import os
 
 # Hyperparameters
 BATCH_SIZE = 64
@@ -74,14 +75,16 @@ def train_and_evaluate():
                 correct += (predicted == labels).sum().item()
 
         accuracy = 100 * correct / total
-        f.write(f"Test Accuracy: {accuracy:.2f}%\n")
-        print(f"Test accuracy: {accuracy:.2f}%")
 
-        if accuracy > best_accuracy:
-            best_accuracy = accuracy
-            torch.save(model.state_dict(), "model.pth")
-            f.write("Saved improved model to model.pth\n")
-            print("Saved improved model to model.pth")
+        with open("log.txt", "a") as f:
+            f.write(f"Test Accuracy: {accuracy:.2f}%\n")
+            print(f"Test accuracy: {accuracy:.2f}%")
+
+            if accuracy > best_accuracy:
+                best_accuracy = accuracy
+                torch.save(model.state_dict(), "model.pth")
+                f.write("Saved improved model to model.pth\n")
+                print("Saved improved model to model.pth")
 
     return model, train_data.classes
 
