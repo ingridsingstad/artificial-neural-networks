@@ -1,5 +1,6 @@
-Epoch 1: Loss = 0.5111
-Epoch 2: Loss = 0.3757
-Epoch 3: Loss = 0.3362
-Epoch 4: Loss = 0.3119
-Epoch 5: Loss = 0.2957
+Epoch 1: Loss = 0.5167
+Epoch 2: Loss = 0.3712
+Epoch 3: Loss = 0.3385
+Epoch 4: Loss = 0.3140
+Epoch 5: Loss = 0.2986
+Test Accuracy: 87.60%
