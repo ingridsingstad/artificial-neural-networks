@@ -81,22 +81,22 @@ if __name__ == "__main__":
             f.write(f"Epoch {epoch+1}: Loss = {avg_loss:.4f}\n")
             print(f"Epoch {epoch+1} done. Avg loss = {avg_loss:.4f}")
 
-    # Modell-evaluering på testsett
-    model.eval()  # viktig: slå av dropout/batchnorm osv.
-    correct = 0
+    # Seting the model in evaluation mode
+    model.eval()  #  turing off dropout and batchnorm
+    correct = 0 #counters
     total = 0
 
-    with torch.no_grad():  # deaktiver gradientberegning
+    with torch.no_grad():  # diable gradient tracking for interference 
         for images, labels in test_loader:
-            outputs = model(images)  # modellens rå output (logits)
-            _, predicted = torch.max(outputs.data, 1)  # ta indexen med høyest verdi
-            total += labels.size(0)  # legg til antall labels i batchen
-            correct += (predicted == labels).sum().item()  # tell hvor mange som ble riktige
+            outputs = model(images)  # raw output scores
+            _, predicted = torch.max(outputs.data, 1)  # pick highets score each input
+            total += labels.size(0)  
+            correct += (predicted == labels).sum().item()  # total number of correct prediction
 
-    accuracy = 100 * correct / total
-    with open("log.txt", "a") as f:
+    accuracy = 100 * correct / total # accuracy as percentage
+    with open("log.txt", "a") as f: #send the result to the log.txt file
         f.write(f"Test Accuracy: {accuracy:.2f}%\n")
-    print(f"Test accuracy: {accuracy:.2f}%")
+    print(f"Test accuracy: {accuracy:.2f}%") # printing the result to the console as well
     
 # Liste med klassene (samme rekkefølge som label-indexene)
 label_map = train_data.classes  # ['T-shirt/top', 'Trouser', ..., 'Ankle boot']
