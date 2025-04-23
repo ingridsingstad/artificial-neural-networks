@@ -98,22 +98,22 @@ if __name__ == "__main__":
         f.write(f"Test Accuracy: {accuracy:.2f}%\n")
     print(f"Test accuracy: {accuracy:.2f}%") # printing the result to the console as well
     
-# Liste med klassene (samme rekkefølge som label-indexene)
+# List with the classes
 label_map = train_data.classes  # ['T-shirt/top', 'Trouser', ..., 'Ankle boot']
 
-# Funksjon for å lese og forbehandle .jpg-bilde
+# Function to load and classify a .jpg image
 def predict_image(filepath):
     try:
-        # Åpne bilde i grayscale
-        img = Image.open(filepath).convert("L")  # L = grayscale
+        # load and convert to grayscale
+        img = Image.open(filepath).convert("L")  # L = 8-bit
 
-        # Resize og konverter til tensor
+        # Resize to 28x28 to match FashionMNIST input
         img = img.resize((28, 28))
-        img_tensor = TF.to_tensor(img)  # [1, 28, 28], verdier mellom [0, 1]
+        img_tensor = TF.to_tensor(img)  # [1, 28, 28], normalized to [0, 1]
         img_tensor = TF.normalize(img_tensor, [0.5], [0.5])  # Normaliser til [-1, 1]
-        img_tensor = img_tensor.unsqueeze(0)  # legg til batch-dimensjon: [1, 1, 28, 28]
+        img_tensor = img_tensor.unsqueeze(0)  # batch dimension: [1, 1, 28, 28]
 
-        # Evaluer modellen
+        # disable gradient tracking and evaluate
         model.eval()
         with torch.no_grad():
             output = model(img_tensor)
@@ -121,12 +121,12 @@ def predict_image(filepath):
             label = label_map[predicted.item()]
             print(f"Classifier: {label}")
     except Exception as e:
-        print(f"Error loading image: {e}")
+        print(f"Error loading image: {e}") #handles errors
 
 
     print("\nDone!\n Hello my front-end-friends, enter a filepath :)")
 
-while True:
+while True: #loop for user input
     path = input("> ")
     if path.lower() == "exit":
         print("Exiting, bye for now!")
