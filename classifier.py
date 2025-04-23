@@ -7,30 +7,30 @@ from PIL import Image
 import torchvision.transforms.functional as TF
 
 # Hyperparameters
-BATCH_SIZE = 64
+BATCH_SIZE = 64 # number og images in each mini batch
 
 # Transformasjoner
 transform = transforms.Compose([
-    transforms.ToTensor(),                  # Konverter til tensor
-    transforms.Normalize((0.5,), (0.5,))    # Normaliser til [-1, 1]
+    transforms.ToTensor(),                  # Konverter PIL-image to tensor [0-1]
+    transforms.Normalize((0.5,), (0.5,))    # Normalize input tp  [-1, 1] -> grayscale
 ])
 
-# Last trenings- og testdatasett
+# Downloading the data if its not stored locally
 train_data = datasets.FashionMNIST(
     root="data",
     train=True,
-    download=False,
+    download=False, # I have already downloaded it from Amathuba
     transform=transform
 )
 
-test_data = datasets.FashionMNIST(
+test_data = datasets.FashionMNIST( #same thing here
     root="data",
     train=False,
     download=False,
     transform=transform
 )
 
-# Lag DataLoaders
+# making DataLoaders, into batches and shuffeling
 train_loader = DataLoader(train_data, batch_size=BATCH_SIZE, shuffle=True)
 test_loader = DataLoader(test_data, batch_size=BATCH_SIZE)
 
