@@ -10,7 +10,7 @@ import os
 
 # Hyperparameters
 BATCH_SIZE = 64
-EPOCHS = 5
+EPOCHS = 20
 LEARNING_RATE = 0.001
 
 # Transform
