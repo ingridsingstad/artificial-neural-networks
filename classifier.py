@@ -53,7 +53,7 @@ class ANN(nn.Module):
 def train_and_evaluate():
     model = ANN()
     criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=1e-4)
     best_accuracy = 0.0
 
     with open("log.txt", "a") as f:
