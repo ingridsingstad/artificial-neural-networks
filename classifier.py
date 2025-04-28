@@ -106,6 +106,7 @@ def predict_image(model, label_map, filepath):
         model.eval()
         with torch.no_grad():
             output = model(img_tensor)
+            output = torch.softmax(output, dim=1) 
             _, predicted = torch.max(output.data, 1)
             label = label_map[predicted.item()]
             print(f"Classifier: {label}")
