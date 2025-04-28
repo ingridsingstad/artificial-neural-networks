@@ -31,8 +31,10 @@ class ANN(nn.Module):
         super(ANN, self).__init__()
         self.fc1 = nn.Linear(28*28, 256)
         self.fc2 = nn.Linear(256, 128)
-        self.out = nn.Linear(128, 10)
+        self.fc3 = nn.Linear(128, 64)
 
+        self.out = nn.Linear(64, 10)
+        
         self.dropout1 = nn.Dropout(0.3)
         self.dropout2 = nn.Dropout(0.3) 
 
@@ -45,6 +47,7 @@ class ANN(nn.Module):
         x = self.dropout1(x)
         x = self.leaky_relu(self.fc2(x))
         x = self.dropout2(x)
+        x = self.leaky_relu(self.fc3(x))
         return self.out(x)
 
 def train_and_evaluate():
