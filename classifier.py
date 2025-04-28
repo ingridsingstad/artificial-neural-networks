@@ -7,6 +7,7 @@ from PIL import Image
 import torchvision.transforms.functional as TF
 from tqdm import tqdm
 import os
+from torch.optim.lr_scheduler import ReduceLROnPlateau
 
 # Hyperparameters
 BATCH_SIZE = 64
@@ -54,6 +55,7 @@ def train_and_evaluate():
     model = ANN()
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=1e-4)
+    scheduler = ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=3, verbose=True)
     best_accuracy = 0.0
 
     with open("log.txt", "a") as f:
@@ -74,6 +76,8 @@ def train_and_evaluate():
             avg_loss = total_loss / len(train_loader)
             f.write(f"Epoch {epoch+1}: Loss = {avg_loss:.4f}\n")
             print(f"Epoch {epoch+1} complete. Avg loss: {avg_loss:.4f}")
+           
+            scheduler.step(avg_loss)
 
         # Evaluate
         model.eval()
