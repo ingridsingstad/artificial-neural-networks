@@ -75,3 +75,25 @@ Epoch 2: Loss = 0.3790
 Epoch 3: Loss = 0.3428
 Epoch 4: Loss = 0.3170
 Epoch 5: Loss = 0.2983
+Test Accuracy: 88.58%
+Saved improved model to model.pth
+Epoch 1: Loss = 0.6062
+Epoch 2: Loss = 0.4374
+Epoch 3: Loss = 0.4018
+Epoch 4: Loss = 0.3794
+Epoch 5: Loss = 0.3631
+Epoch 6: Loss = 0.3540
+Epoch 7: Loss = 0.3426
+Epoch 8: Loss = 0.3339
+Epoch 9: Loss = 0.3256
+Epoch 10: Loss = 0.3184
+Epoch 11: Loss = 0.3116
+Epoch 12: Loss = 0.3081
+Epoch 13: Loss = 0.3032
+Epoch 14: Loss = 0.2974
+Epoch 15: Loss = 0.2931
+Epoch 16: Loss = 0.2892
+Epoch 17: Loss = 0.2823
+Epoch 18: Loss = 0.2784
+Epoch 19: Loss = 0.2727
+Epoch 20: Loss = 0.2737

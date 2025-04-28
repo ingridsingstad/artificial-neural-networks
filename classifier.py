@@ -32,6 +32,9 @@ class ANN(nn.Module):
         self.fc1 = nn.Linear(28*28, 256)
         self.fc2 = nn.Linear(256, 128)
         self.out = nn.Linear(128, 64)
+        
+        self.dropout1 = nn.Dropout(0.3)
+        self.dropout2 = nn.Dropout(0.3)    
 
     def forward(self, x):
         x = x.view(-1, 28*28)
