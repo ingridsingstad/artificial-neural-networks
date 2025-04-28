@@ -11,7 +11,7 @@ import os
 # Hyperparameters
 BATCH_SIZE = 64
 EPOCHS = 20
-LEARNING_RATE = 0.001
+LEARNING_RATE = 0.0005
 
 # Transform
 transform = transforms.Compose([
@@ -32,7 +32,7 @@ class ANN(nn.Module):
         self.fc1 = nn.Linear(28*28, 256)
         self.fc2 = nn.Linear(256, 128)
         self.out = nn.Linear(128, 64)
-        
+
         self.dropout1 = nn.Dropout(0.3)
         self.dropout2 = nn.Dropout(0.3)    
 
