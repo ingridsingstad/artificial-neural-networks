@@ -11,7 +11,7 @@ from torch.optim.lr_scheduler import ReduceLROnPlateau
 
 # Hyperparameters
 BATCH_SIZE = 64
-EPOCHS = 20
+EPOCHS = 250
 LEARNING_RATE = 0.0005
 
 # Transform
