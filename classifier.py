@@ -29,9 +29,9 @@ test_loader = DataLoader(test_data, batch_size=BATCH_SIZE)
 class ANN(nn.Module):
     def __init__(self):
         super(ANN, self).__init__()
-        self.fc1 = nn.Linear(28*28, 128)
-        self.fc2 = nn.Linear(128, 64)
-        self.out = nn.Linear(64, 10)
+        self.fc1 = nn.Linear(28*28, 256)
+        self.fc2 = nn.Linear(256, 128)
+        self.out = nn.Linear(128, 64)
 
     def forward(self, x):
         x = x.view(-1, 28*28)
