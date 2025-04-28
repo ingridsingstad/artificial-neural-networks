@@ -31,7 +31,7 @@ class ANN(nn.Module):
         super(ANN, self).__init__()
         self.fc1 = nn.Linear(28*28, 256)
         self.fc2 = nn.Linear(256, 128)
-        self.out = nn.Linear(128, 64)
+        self.out = nn.Linear(128, 10)
 
         self.dropout1 = nn.Dropout(0.3)
         self.dropout2 = nn.Dropout(0.3) 
