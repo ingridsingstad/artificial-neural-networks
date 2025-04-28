@@ -34,13 +34,16 @@ class ANN(nn.Module):
         self.out = nn.Linear(128, 64)
 
         self.dropout1 = nn.Dropout(0.3)
-        self.dropout2 = nn.Dropout(0.3)    
+        self.dropout2 = nn.Dropout(0.3) 
+
+        self.leaky_relu = nn.LeakyReLU(negative_slope=0.01)
+   
 
     def forward(self, x):
         x = x.view(-1, 28*28)
-        x = F.relu(self.fc1(x))
+        x = self.leaky_relu(self.fc1(x))
         x = self.dropout1(x)
-        x = F.relu(self.fc2(x))
+        x = self.leaky_relu(self.fc2(x))
         x = self.dropout2(x)
         return self.out(x)
 
