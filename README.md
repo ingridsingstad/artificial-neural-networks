@@ -1,6 +1,6 @@
 # Fashion-MNIST ANN Classifier
 
-This project is an Artificial Neural Network (ANN) classifier for the [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) dataset. It trains a fully-connected neural network (no CNNs) to recognize clothing item images (e.g. dress, sneaker, etc.) and then allows you to input a new image (JPEG) for the model to predict its class.
+This project is an Artificial Neural Network (ANN) classifier for the [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) dataset. It trains a fully-connected neural network (no CNNs) to recognize clothing item images like dresses, sneakers and so on, and then allows you to input a new image (JPEG) for the model to predict its class.
 
 ## Installation and Setup
 
@@ -10,10 +10,12 @@ This project is an Artificial Neural Network (ANN) classifier for the [Fashion-M
    pip install -r requirements.txt
    ```
 
-This will install libraries like `torch`, `torchvision`, and `Pillow` that are needed to run the code. 3. **Prepare the dataset**: The code expects the Fashion-MNIST dataset in the data/ directory. If you don't have it, set the download flag in the code or manually download the dataset:
+This will install libraries like `torch`, `torchvision`, and `Pillow` that are needed to run the code.
 
-- The training and test images (and labels) should be under data/FashionMNIST/raw/ (this is handled automatically if download=True in the script, or you can place the extracted files there).
-- Example JPEG images for testing the trained model are provided in images/fashion-jpegs/ (e.g., dress1.jpg, sneaker1.jpg).
+3. **Prepare the dataset**: The code expects the Fashion-MNIST dataset in the data/ directory. If you don't have it, set the download flag in the code or manually download the dataset:
+
+- The training and test images (and labels) should be under data/FashionMNIST/raw/ . This is handled automatically if download=True in the script, or you can place the extracted files there.
+- Example JPEG images for testing the trained model are provided in images/fashion-jpegs/XXX.jpg.
 
 ## Useage
 
