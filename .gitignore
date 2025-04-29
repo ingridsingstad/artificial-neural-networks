@@ -1,0 +1,16 @@
+# PyTorch & Python
+__pycache__/
+*.pyc
+
+# Trained model weights
+*.pth
+
+# FashionMNIST raw + processed data
+data/FashionMNIST/raw/
+data/FashionMNIST/processed/
+
+# Example input images (JPEG)
+images/fashion-jpegs/
+
+# VSCode config
+.vscode/
